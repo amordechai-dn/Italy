@@ -1,3 +1,168 @@
+async function initializeFlightPage() {
+  const sourceNote = document.querySelector('#flight-data-as-of');
+  try {
+    const response = await fetch('../data/flights.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    renderFlightData(data);
+  } catch (error) {
+    console.error('Unable to load flight data', error);
+    sourceNote.textContent = 'לא ניתן לטעון את נתוני הטיסות כרגע.';
+    document.querySelector('.empty-state').hidden = false;
+    document.querySelector('.empty-state').textContent = 'אירעה תקלה בטעינת הנתונים. כדאי לנסות לרענן את העמוד.';
+    return;
+  }
+
+  function renderFlightData(data) {
+    data.flights = data.flights.map(flight => {
+      const check = data.priceChecks
+        .filter(record => record.departure === flight.departure && record.return === flight.return)
+        .sort((left, right) => (right.checkedAt || '').localeCompare(left.checkedAt || ''))[0];
+      if (!check) return flight;
+      return {
+        ...flight,
+        priceForTwoILS: check.priceForTwoILS,
+        priceForTwoUSD: check.priceForTwoUSD,
+        pricePerAdultILS: check.pricePerAdultILS,
+        pricePerAdultUSD: check.pricePerAdultUSD,
+        verificationStatus: check.status,
+        verifiedAt: check.checkedAt
+      };
+    });
+    const tbody = document.querySelector('#all-flights-body');
+    const recommendationList = document.querySelector('#recommendation-list');
+    const count = document.querySelector('#all-flight-count');
+    const monthFormatter = new Intl.DateTimeFormat('he-IL', { month: 'long', timeZone: 'UTC' });
+    const dateFormatter = new Intl.DateTimeFormat('he-IL', { day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+    const dateValue = value => new Date(`${value}T00:00:00Z`);
+    const shortDate = value => dateFormatter.format(dateValue(value)).replace('.', '/');
+    const monthLabel = value => `${monthFormatter.format(dateValue(value))} ${dateValue(value).getUTCFullYear()}`;
+    const ils = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 0 });
+    const usd = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+    document.querySelector('#flight-passenger-count').textContent = data.passengers;
+    document.querySelector('#flight-night-count').textContent = data.nights;
+    document.querySelector('#flight-route').textContent = `${data.routes.outbound} · ${data.routes.return}`;
+    document.querySelector('#flight-route-outbound').textContent = data.routes.outbound;
+    document.querySelector('#flight-route-return').textContent = data.routes.return;
+    document.querySelector('#flight-fare-family').textContent = data.fareFamily;
+    document.querySelector('#flight-baggage').textContent = data.baggageIncluded ? 'מזוודה' : 'ללא מזוודה';
+    document.querySelector('#flight-data-label').textContent = `ל־${data.passengers} מבוגרים, בכרטיס ${data.fareFamily}${data.baggageIncluded ? ' עם מזוודה' : ''}.`;
+    const appendBdi = (parent, text, className) => {
+      const element = document.createElement('bdi');
+      element.dir = 'ltr';
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    };
+    const appendText = (parent, tag, text, className) => {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    };
+
+    function renderPriceCell(cell, flight, perAdult = false) {
+      if (flight.availability !== 'available' || !flight.priceForTwoILS) {
+        appendText(cell, 'span', flight.availabilityNote || 'לא זמין', 'unavailable');
+        if (!perAdult) appendText(cell, 'span', 'זמינות היסטורית · לא אומתה מחדש', 'price-status');
+        return;
+      }
+      cell.classList.add('price');
+      if (flight.recommendedPrice) cell.classList.add('best');
+      const ilsValue = perAdult ? (flight.pricePerAdultILS ?? Math.round(flight.priceForTwoILS / data.passengers)) : flight.priceForTwoILS;
+      const usdValue = perAdult ? (flight.pricePerAdultUSD ?? flight.priceForTwoUSD / data.passengers) : flight.priceForTwoUSD;
+      appendText(cell, 'span', `כ־${ils.format(ilsValue)} ₪`, 'ils');
+      appendBdi(cell, `$${usd.format(usdValue)}`, 'usd');
+      if (!perAdult) {
+        const status = flight.verificationStatus === 'verified'
+          ? `נבדק ${shortDate(flight.verifiedAt)}`
+          : flight.verificationStatus === 'previous-check-not-reverified'
+            ? 'בדיקה קודמת · לא אומת מחדש'
+            : 'נתון היסטורי · לא אומת מחדש';
+        appendText(cell, 'span', status, 'price-status');
+      }
+    }
+
+    function renderFlightCell(cell, segment, fallback) {
+      if (!segment) {
+        appendText(cell, 'span', fallback || '—', fallback ? 'unavailable' : '');
+        return;
+      }
+      const flight = appendText(cell, 'div', '', 'flight');
+      appendBdi(flight, segment.flight, 'flight-no');
+      appendBdi(flight, segment.time, 'flight-time');
+      if (segment.arrivalNote) appendText(flight, 'span', segment.arrivalNote, 'next-day');
+    }
+
+    tbody.replaceChildren();
+    data.flights.forEach((flight, index) => {
+      const row = document.createElement('tr');
+      if (flight.recommendedPrice) row.classList.add('recommended-row');
+      row.dataset.originalIndex = index;
+      appendText(row, 'td', monthLabel(flight.departure));
+      const datesCell = appendText(row, 'td', '');
+      const dates = appendText(datesCell, 'div', '', 'date-range');
+      appendBdi(dates, shortDate(flight.departure));
+      appendText(dates, 'span', 'עד', 'to');
+      appendBdi(dates, shortDate(flight.return));
+      appendText(row, 'td', flight.dayPattern, 'days');
+      renderPriceCell(appendText(row, 'td', ''), flight);
+      renderPriceCell(appendText(row, 'td', ''), flight, true);
+      renderFlightCell(appendText(row, 'td', ''), flight.outbound, '—');
+      renderFlightCell(appendText(row, 'td', ''), flight.returnFlight, flight.returnNote);
+      tbody.append(row);
+    });
+    count.textContent = data.flights.length;
+
+    const byDates = new Map(data.flights.map(flight => [`${flight.departure}/${flight.return}`, flight]));
+    recommendationList.replaceChildren();
+    data.recommendations.forEach((recommendation, index) => {
+      const flight = byDates.get(`${recommendation.departure}/${recommendation.return}`);
+      if (!flight) return;
+      const item = document.createElement('li');
+      item.className = `date-choice${recommendation.isBestChoice ? ' is-primary' : ''}`;
+      const rank = appendText(item, 'span', '', 'choice-rank');
+      appendText(rank, 'span', `תאריך מספר ${index + 1} לפי סדר כרונולוגי`, 'sr-only');
+      appendText(rank, 'span', String(index + 1), '');
+      const copy = appendText(item, 'div', '', 'choice-copy');
+      const heading = appendText(copy, 'h3', '');
+      appendBdi(heading, `${shortDate(recommendation.departure)}–${shortDate(recommendation.return)}`);
+      heading.append(document.createTextNode(` — ${recommendation.title}`));
+      appendText(copy, 'p', recommendation.reason);
+      const facts = appendText(item, 'dl', '', 'choice-facts');
+      const addFact = (label, value, bidi = false) => {
+        const wrapper = appendText(facts, 'div', '');
+        appendText(wrapper, 'dt', label);
+        const description = appendText(wrapper, 'dd', '');
+        if (bidi) appendBdi(description, value);
+        else description.textContent = value;
+      };
+      addFact('מזג אוויר', recommendation.weather);
+      const outboundTime = flight.outbound?.time?.split(/[–-]/)[0] || '—';
+      const returnTime = flight.returnFlight?.time?.split(/[–-]/)[0] || '—';
+      const hours = document.createElement('span');
+      appendBdi(hours, outboundTime);
+      hours.append(document.createTextNode(' הלוך · '));
+      appendBdi(hours, returnTime);
+      const timeWrap = appendText(facts, 'div', '');
+      appendText(timeWrap, 'dt', 'שעות');
+      const timeValue = appendText(timeWrap, 'dd', '');
+      timeValue.append(...hours.childNodes);
+      const priceWrap = appendText(facts, 'div', '');
+      appendText(priceWrap, 'dt', 'מחיר לזוג');
+      const priceValue = appendText(priceWrap, 'dd', '');
+      appendBdi(priceValue, flight.priceForTwoILS ? `${ils.format(flight.priceForTwoILS)} ₪` : 'לא זמין');
+      recommendationList.append(item);
+    });
+    const primary = data.recommendations.find(recommendation => recommendation.isBestChoice);
+    document.querySelector('#recommendation-note').textContent = primary
+      ? `הבחירה המומלצת: ${shortDate(primary.departure)}–${shortDate(primary.return)} — ${primary.title}.`
+      : '';
+    sourceNote.textContent = `נתונים עד ${shortDate(data.checkedThrough)}/${dateValue(data.checkedThrough).getUTCFullYear()}; שער ההמרה הוא ${data.latestExchangeRate.rate} ₪ לדולר (${shortDate(data.latestExchangeRate.asOf)}).`;
+  }
+
   const comparisonTable = document.querySelector('#all-flights-table');
   const tbody = comparisonTable.tBodies[0];
   const rows = [...tbody.rows];
@@ -235,3 +400,6 @@
   syncDisclosure(mobileLayout);
   mobileLayout.addEventListener('change', syncDisclosure);
   applyFilters();
+}
+
+initializeFlightPage();

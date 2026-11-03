@@ -480,6 +480,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .flight-time { font-variant-numeric: tabular-nums; }
 .price .ils { text-align: start; font-size: var(--type-lg); }
 .price .usd { text-align: end; font-size: var(--type-sm); }
+.price-status { display:block; margin-top:4px; color:var(--muted); font-size:var(--type-xs); font-weight:var(--weight-medium); white-space:nowrap; }
 .flight-no { font-size: var(--type-sm); }
 .flight-time { font-size: var(--type-md); }
 .next-day { font-size: var(--type-sm); }

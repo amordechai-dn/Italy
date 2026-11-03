@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <script src="theme.js?v=2"></script>
-  <link rel="stylesheet" href="site.css?v=29">
+  <link rel="stylesheet" href="site.css?v=30">
   <link rel="stylesheet" href="dashboard.css?v=11">
   <script src="site.js?v=10" defer></script>
 </head>
@@ -28,10 +28,10 @@
   </header>
 
   <section class="page-summary" aria-label="פרטי הטיול">
-    <div class="page-fact"><span>נוסעים</span><strong><bdi dir="ltr">2</bdi> מבוגרים</strong></div>
-    <div class="page-fact"><span>משך</span><strong><bdi dir="ltr">7</bdi> לילות</strong></div>
-    <div class="page-fact"><span>מסלול טיסות</span><strong dir="ltr">TLV → MXP · VCE → TLV</strong></div>
-    <div class="page-fact"><span>העדפה נוכחית</span><strong><bdi dir="ltr">1/6–8/6</bdi></strong></div>
+    <div class="page-fact"><span>נוסעים</span><strong><bdi dir="ltr" id="dashboard-passenger-count">—</bdi> מבוגרים</strong></div>
+    <div class="page-fact"><span>משך</span><strong><bdi dir="ltr" id="dashboard-night-count">—</bdi> לילות</strong></div>
+    <div class="page-fact"><span>מסלול טיסות</span><strong id="dashboard-route" dir="ltr">—</strong></div>
+    <div class="page-fact"><span>העדפה נוכחית</span><strong><bdi dir="ltr" id="dashboard-preferred-dates">—</bdi></strong></div>
   </section>
 
   <div class="section-heading"><h2>תכנון הטיול</h2></div>
@@ -40,7 +40,7 @@
       <div class="card-top"><span class="card-kicker">השוואה מלאה</span><span class="card-status">פעיל</span></div>
       <h2>טיסות</h2>
       <p>כל אפשרויות הטיסה הישירה שמצאנו, עם מחירים, שעות, תאריכים וסינון.</p>
-      <div class="card-meta"><span><bdi dir="ltr">38</bdi> אפשרויות</span><span>מחיר נמוך: <bdi dir="ltr">3,150 ₪</bdi></span></div>
+      <div class="card-meta"><span><bdi dir="ltr" id="dashboard-flight-count">—</bdi> אפשרויות</span><span>המחיר הזול בבדיקות שאומתו מחדש: <bdi dir="ltr" id="dashboard-current-low">—</bdi></span></div>
       <span class="card-action">לכל הטיסות ←</span>
     </a>
 
@@ -61,5 +61,6 @@
     </a>
   </section>
 </main>
+<script src="dashboard.js?v=1" defer></script>
 </body>
 </html>
