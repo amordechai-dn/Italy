@@ -157,9 +157,13 @@ async function initializeFlightPage() {
       recommendationList.append(item);
     });
     const primary = data.recommendations.find(recommendation => recommendation.isBestChoice);
-    document.querySelector('#recommendation-note').textContent = primary
-      ? `הבחירה המומלצת: ${shortDate(primary.departure)}–${shortDate(primary.return)} — ${primary.title}.`
-      : '';
+    const recommendationNote = document.querySelector('#recommendation-note');
+    recommendationNote.replaceChildren();
+    if (primary) {
+      appendText(recommendationNote, 'strong', 'הבחירה המומלצת: ');
+      appendBdi(recommendationNote, `${shortDate(primary.departure)}–${shortDate(primary.return)}`);
+      recommendationNote.append(document.createTextNode(` — ${primary.title}.`));
+    }
     sourceNote.textContent = `נתונים עד ${shortDate(data.checkedThrough)}/${dateValue(data.checkedThrough).getUTCFullYear()}; שער ההמרה הוא ${data.latestExchangeRate.rate} ₪ לדולר (${shortDate(data.latestExchangeRate.asOf)}).`;
   }
 
