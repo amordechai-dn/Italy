@@ -21,6 +21,8 @@ async function initializeFlightPage() {
       if (!check) return flight;
       return {
         ...flight,
+        outbound: { ...flight.outbound, ...check.outbound },
+        returnFlight: { ...flight.returnFlight, ...check.returnFlight, time: check.returnFlight.time.replace('+1', '') },
         priceForTwoILS: check.priceForTwoILS,
         priceForTwoUSD: check.priceForTwoUSD,
         pricePerAdultILS: check.pricePerAdultILS,
