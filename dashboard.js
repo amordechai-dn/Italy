@@ -25,21 +25,11 @@ async function loadDashboardData() {
       item.append(title, details);
       list.append(item);
     });
-    const check = preferred && flights.priceChecks
-      .filter(item => item.departure === preferred.departure && item.return === preferred.return && item.checkedAt && item.status === 'verified')
-      .sort((a, b) => b.checkedAt.localeCompare(a.checkedAt))[0];
-    if (check) {
-      setText('dashboard-outbound', check.outbound.time);
-      setText('dashboard-return', check.returnFlight.time.replace('+1', '') + (check.returnFlight.time.includes('+1') ? ' (+1)' : ''));
-      setText('dashboard-price', `₪${new Intl.NumberFormat('he-IL').format(check.pricePerAdultILS)}`);
-      setText('dashboard-price-note', `בדיקה מ־${check.checkedAt.split('-').reverse().join('/')} · המחיר בשקלים הוא אומדן לפי השער במועד הבדיקה. המחיר והזמינות עשויים להשתנות.`);
-    } else {
-      setText('dashboard-price-note', 'אין בדיקת מחיר מאומתת לתאריכים המועדפים.');
-    }
+
   } catch (error) {
     console.error('Unable to load trip data', error);
     document.getElementById('trip-stays').textContent = 'לא ניתן לטעון את פרטי המסלול. כדאי לרענן את העמוד.';
-    document.getElementById('dashboard-price-note').textContent = 'לא ניתן לטעון את בדיקת המחיר.';
+
   }
 }
 loadDashboardData();

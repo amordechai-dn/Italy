@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css?v=33">
+  <link rel="stylesheet" href="../site.css?v=34">
   <link rel="stylesheet" href="../flights.css?v=12">
-  <script src="../site.js?v=12" defer></script>
+  <script src="../site.js?v=13" defer></script>
 </head>
 <body data-page="flights">
 <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
@@ -22,16 +22,16 @@
   <header class="hero" id="main-content" tabindex="-1">
     <p class="eyebrow">הטיסה המועדפת · צפון איטליה <bdi dir="ltr">2027</bdi></p>
     <h1>טיסות לטיול</h1>
-    <p>המסלול המועדף שלנו: טיסה למילאנו וחזרה מוונציה.</p>
+    <p>התאריכים נבחרו; אנחנו עדיין משווים בין אל על ל־Wizz.</p>
   </header>
   <section class="page-summary" aria-label="פרטי הטיסות">
     <div class="page-fact"><span>תאריכים מועדפים</span><strong><bdi dir="ltr" id="trip-dates">—</bdi></strong></div>
     <div class="page-fact"><span>נוסעים</span><strong id="passengers">—</strong></div>
     <div class="page-fact"><span>טיסות</span><strong>ישירות</strong></div>
-    <div class="page-fact"><span>כרטיס</span><strong><bdi dir="ltr">Classic</bdi> · כולל מזוודה</strong></div>
+    <div class="page-fact"><span>כרטיס</span><strong>מזוודה לכל נוסע</strong></div>
   </section>
   <section class="trip-section" aria-labelledby="flight-details-heading">
-    <div class="section-heading"><h2 id="flight-details-heading">פרטי הטיסות שנבדקו</h2></div>
+    <div class="section-heading"><h2 id="flight-details-heading">אל על: מילאנו וחזרה מוונציה</h2></div>
     <dl class="flight-details">
       <div><dt>הלוך · תל אביב למילאנו</dt><dd><bdi dir="ltr" id="outbound-flight">—</bdi></dd></div>
       <div><dt>חזור · ונציה לתל אביב</dt><dd><bdi dir="ltr" id="return-flight">—</bdi><small>נחיתה ביום המחרת</small></dd></div>
@@ -39,9 +39,17 @@
       <div><dt>מחיר לזוג</dt><dd>כ־<bdi dir="ltr" id="price-couple">—</bdi></dd></div>
     </dl>
     <p id="price-note" class="price-note" aria-live="polite">טוען את הבדיקה האחרונה…</p>
-    <p><a href="https://booking.elal.com/booking/flights?market=IL&amp;lang=he" target="_blank" rel="noopener noreferrer">בדיקת מחיר וזמינות באל על ↗</a> · <a href="../archive/">השוואות והיסטוריית מחירים בארכיון</a></p>
+    <p><a href="https://booking.elal.com/booking/flights?market=IL&amp;lang=he" target="_blank" rel="noopener noreferrer">בדיקת מחיר וזמינות באל על ↗</a></p>
+  </section>
+  <section class="trip-section" aria-labelledby="comparison-title">
+    <div class="section-heading"><h2 id="comparison-title">השוואת האפשרויות</h2><p>בדיקה מ־1/12/2026 · שני מבוגרים · טיסות ישירות · מזוודה לכל נוסע</p></div>
+    <div class="table-scroll" tabindex="0" aria-label="השוואת טיסות"><table class="comparison-table"><caption class="sr-only">השוואת טיסות ל־1 עד 8 ביוני</caption>
+      <thead><tr><th scope="col">חברה</th><th scope="col">חזרה</th><th scope="col">הלוך</th><th scope="col">חזור</th><th scope="col">לזוג</th><th scope="col">לאדם</th></tr></thead>
+      <tbody id="comparison-body"></tbody>
+    </table></div>
+    <p class="comparison-note">המחירים הם צילום מצב ולא מחיר חי. ב־Wizz המחיר כולל מזוודה עד 20 ק״ג בתעריף WIZZ Go; באל על התעריף הוא Classic. החזרות המאוחרות באל על נוחתות בישראל ביום המחרת.</p>
   </section>
 </main>
-<script src="../trip-flight.js?v=2" defer></script>
+<script src="../trip-flight.js?v=3" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="תכנון הטיול הזוגי לצפון איטליה: המסלול המוצע, טיסות ומלונות.">
+  <meta name="description" content="תכנון הטיול הזוגי לצפון איטליה: המסלול שלנו, טיסות ומלונות.">
   <link rel="canonical" href="https://amordechai-dn.github.io/Italy/">
   <meta name="theme-color" content="#1c5942">
   <link rel="icon" href="assets/italy-mark.svg" type="image/svg+xml">
@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=33">
-  <link rel="stylesheet" href="dashboard.css?v=14">
-  <script src="site.js?v=12" defer></script>
+  <link rel="stylesheet" href="site.css?v=34">
+  <link rel="stylesheet" href="dashboard.css?v=15">
+  <script src="site.js?v=13" defer></script>
 </head>
 <body data-page="dashboard">
 <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
@@ -25,37 +25,24 @@
     <p>תמונה ברורה של מה שתכננו ומה שעוד נשאר להחליט.</p>
   </header>
   <section class="page-summary" aria-label="פרטי הטיול">
-    <div class="page-fact"><span>תאריכים מועדפים</span><strong><bdi dir="ltr" id="dashboard-preferred-dates">—</bdi></strong></div>
+    <div class="page-fact"><span>תאריכי הטיול</span><strong><bdi dir="ltr" id="dashboard-preferred-dates">—</bdi></strong></div>
     <div class="page-fact"><span>משך</span><strong><bdi dir="ltr" id="dashboard-night-count">—</bdi> לילות</strong></div>
     <div class="page-fact"><span>נוסעים</span><strong><bdi dir="ltr" id="dashboard-passenger-count">—</bdi> מבוגרים</strong></div>
   </section>
   <section class="trip-section trip-route" aria-labelledby="route-heading">
-    <div class="section-heading"><h2 id="route-heading">המסלול המוצע</h2></div>
+    <div class="section-heading"><h2 id="route-heading">המסלול שלנו</h2></div>
     <ol id="trip-stays" class="trip-stays"></ol>
-    <p class="trip-note">חלוקת הלילות מוצעת ועדיין לא אושרה.</p>
+
   </section>
-  <div class="dashboard-columns">
-    <section class="trip-section trip-flight" aria-labelledby="dashboard-flight-heading">
-      <div class="section-heading"><h2 id="dashboard-flight-heading">טיסות</h2></div>
-      <dl class="dashboard-flight-details">
-        <div><dt>הלוך · תל אביב למילאנו</dt><dd><bdi dir="ltr" id="dashboard-outbound">—</bdi></dd></div>
-        <div><dt>חזור · ונציה לתל אביב</dt><dd><bdi dir="ltr" id="dashboard-return">—</bdi></dd></div>
-        <div><dt>מחיר אחרון לאדם · כולל מזוודה</dt><dd>כ־<bdi dir="ltr" id="dashboard-price">—</bdi></dd></div>
-      </dl>
-      <p class="trip-note" id="dashboard-price-note">טוען את הבדיקה האחרונה…</p>
-      <a class="dashboard-link" href="flights/">פרטי הטיסות</a>
-    </section>
-    <section class="trip-section trip-actions" aria-labelledby="next-heading">
-      <div class="section-heading"><h2 id="next-heading">מה עוד צריך לסגור</h2></div>
-      <ul class="trip-next">
-        <li><strong>פתוח</strong> · לאשר את חלוקת הלילות</li>
-        <li><strong>פתוח</strong> · להחליט לגבי עצירה בוורונה</li>
-        <li><strong>פתוח</strong> · לבדוק מלונות ומחירים מחדש</li>
-      </ul>
-      <a class="dashboard-link" href="hotels/">אפשרויות הלינה</a>
-    </section>
-  </div>
+  <section class="trip-section overview" aria-labelledby="planning-heading">
+    <div class="section-heading"><h2 id="planning-heading">מה סגרנו ומה עוד בוחרים</h2></div>
+    <div class="overview-list">
+      <div class="overview-row"><div><h3>טיסות</h3><p>התאריכים נבחרו. עדיין בוחרים בין אל על ל־Wizz.</p></div><a href="flights/">השוואת טיסות</a></div>
+      <div class="overview-row"><div><h3>מלונות</h3><p>עדיין לא נבחרו מלונות למילאנו, לקומו ולוונציה.</p></div><a href="hotels/">אפשרויות ומחירים</a></div>
+      <div class="overview-row"><div><h3>אטרקציות</h3><p>עוד לא בחרנו אטרקציות סופיות.</p></div><a href="attractions/">תכנון האטרקציות</a></div>
+    </div>
+  </section>
 </main>
-<script src="dashboard.js?v=3" defer></script>
+<script src="dashboard.js?v=4" defer></script>
 </body>
 </html>

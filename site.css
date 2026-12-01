@@ -555,3 +555,23 @@ body { background:#fff; }
   .hero > p:not(.eyebrow) { font-size:1.125rem; }
   .section-heading h2,.section-title { font-size:1.375rem; }
 }
+
+/* Shared layout for the four public trip pages. */
+:root { --site-max-width: 1180px; --content-max-width: 1040px; --text:#172a22; --muted:#53655b; --line:#dbe6dc; --blue:#176340; --blue-2:#217a50; --accent:#b83c3c; --panel-soft:#f3f8f4; }
+.site-header { min-height:80px; }
+.site-header::before { background:#164d37; }
+.page-tabs { gap:3px; }
+.page-tab[aria-current="page"]::after { background:#f1b8ab; }
+.hero { padding-block:46px 26px; }
+.hero h1 { font-size:clamp(2.25rem,4vw,3.1rem); }
+.hero > p:not(.eyebrow) { font-size:1.2rem; line-height:1.7; }
+.page-summary { text-align:start; }
+.page-fact { text-align:start; }
+.section-heading { margin-top:38px; }
+.section-heading p { color:var(--muted); line-height:1.65; }
+.comparison-note { max-width:80ch; color:var(--muted); font-size:1rem; line-height:1.7; }
+.comparison-table { min-width:800px; }
+.attraction-list > div { padding:18px 0; border-bottom:1px solid var(--line); }
+.attraction-list h3 { color:var(--blue); margin:0 0 3px; font-size:1.2rem; }
+.attraction-list p { margin:0; }
+@media (max-width:760px) { .site-header { padding-top:12px; } .page-tabs { width:100%; } .page-tab { flex:1 0 auto; min-width:0; } .hero { padding-block:30px 22px; } .page-summary { gap:0; } .page-fact { text-align:start; } .comparison-table { min-width:800px; } }

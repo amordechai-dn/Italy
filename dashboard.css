@@ -36,3 +36,12 @@ body[data-page="dashboard"] .page-fact strong { font-size:var(--type-md); }
   .trip-stays li { padding-top:10px; }
   .dashboard-flight-details > div { flex-wrap:wrap; }
 }
+
+/* Trip details remain on the page, with simple dividers between topics. */
+.overview { margin-block:44px; }
+.overview-list { border-top:3px solid var(--blue); }
+.overview-row { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:22px 0; border-bottom:1px solid var(--line); }
+.overview-row h3 { margin:0; font-size:1.25rem; }
+.overview-row p { margin:5px 0 0; color:var(--muted); }
+.overview-row a { flex-shrink:0; color:var(--blue); font-weight:700; text-underline-offset:4px; }
+@media (max-width:600px) { .overview-row { align-items:flex-start; flex-direction:column; gap:10px; } }

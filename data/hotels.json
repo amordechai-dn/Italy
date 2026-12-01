@@ -1,9 +1,12 @@
 {
   "schemaVersion": 1,
   "source": "Booking.com",
-  "checkedAt": "2026-10-07",
+  "checkedAt": "2026-12-01",
   "currency": "ILS",
-  "party": { "adults": 2, "rooms": 1 },
+  "party": {
+    "adults": 2,
+    "rooms": 1
+  },
   "cancellationNote": "Free cancellation was shown for the selected room rate at check time. The exact cancellation deadline depends on the selected room and rate.",
   "breakfastNote": "Breakfast is included in the selected rate shown at check time.",
   "destinations": [
@@ -19,30 +22,39 @@
           "rating": 8.5,
           "reviewCount": 1787,
           "distanceFromCenterKm": 1.6,
-          "priceForTwoILS": 1807,
+          "priceForTwoILS": 2005,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/top-liberty.html?checkin=2027-06-01&checkout=2027-06-04&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/top-liberty.html?checkin=2027-06-01&checkout=2027-06-04&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-05-30",
+          "roomDescription": "חדר זוגי המשקיף לחצר",
+          "priceCheckedAt": "2026-12-01"
         },
         {
           "name": "Hotel Vittoria",
           "rating": 8.1,
           "reviewCount": 1737,
           "distanceFromCenterKm": 1.7,
-          "priceForTwoILS": 2335,
+          "priceForTwoILS": 3151,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/hotelvittoria.html?checkin=2027-06-01&checkout=2027-06-04&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/hotelvittoria.html?checkin=2027-06-01&checkout=2027-06-04&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-05-29",
+          "roomDescription": "חדר זוגי ללא התחברות",
+          "priceCheckedAt": "2026-12-01"
         },
         {
           "name": "IH Hotels Milano Centrale",
           "rating": 8.3,
           "reviewCount": 4882,
           "distanceFromCenterKm": 2.4,
-          "priceForTwoILS": 2419,
+          "priceForTwoILS": 3213,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/ih-hotels-milano-centrale.html?checkin=2027-06-01&checkout=2027-06-04&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/ih-hotels-milano-centrale.html?checkin=2027-06-01&checkout=2027-06-04&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-05-30",
+          "roomDescription": "חדר זוגי ללא התחברות",
+          "priceCheckedAt": "2026-12-01"
         }
       ]
     },
@@ -58,30 +70,39 @@
           "rating": 8.1,
           "reviewCount": 2657,
           "distanceFromCenterKm": 1.2,
-          "priceForTwoILS": 888,
+          "priceForTwoILS": 1130,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/engadinacomo.html?checkin=2027-06-04&checkout=2027-06-06&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/engadinacomo.html?checkin=2027-06-04&checkout=2027-06-06&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-06-03",
+          "roomDescription": "חדר עם שתי מיטות יחיד",
+          "priceCheckedAt": "2026-12-01"
         },
         {
           "name": "Hotel Tre Re",
           "rating": 8.1,
           "reviewCount": 2175,
           "distanceFromCenterKm": 0.45,
-          "priceForTwoILS": 1563,
+          "priceForTwoILS": 1631,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/tre-re.html?checkin=2027-06-04&checkout=2027-06-06&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/tre-re.html?checkin=2027-06-04&checkout=2027-06-06&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-06-01",
+          "roomDescription": "חדר לשני מבוגרים",
+          "priceCheckedAt": "2026-12-01"
         },
         {
           "name": "Albergo del Duca",
           "rating": 9.2,
           "reviewCount": 1015,
           "distanceFromCenterKm": 0.5,
-          "priceForTwoILS": 1721,
+          "priceForTwoILS": 1989,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/albergo-del-duca.html?checkin=2027-06-04&checkout=2027-06-06&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/albergo-del-duca.html?checkin=2027-06-04&checkout=2027-06-06&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-06-01",
+          "roomDescription": "חדר לשני מבוגרים",
+          "priceCheckedAt": "2026-12-01"
         }
       ]
     },
@@ -97,32 +118,58 @@
           "rating": 8.8,
           "reviewCount": 4868,
           "distanceFromCenterKm": 2.7,
-          "priceForTwoILS": 1325,
+          "priceForTwoILS": 1247,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/hampton-by-hilton-venice-isola-nuova.html?checkin=2027-06-06&checkout=2027-06-08&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/hampton-by-hilton-venice-isola-nuova.html?checkin=2027-06-06&checkout=2027-06-08&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-06-02",
+          "roomDescription": "חדר לשני מבוגרים",
+          "priceCheckedAt": "2026-12-01"
         },
         {
           "name": "Hotel Gorizia a La Valigia",
           "rating": 8.7,
           "reviewCount": 2596,
           "distanceFromCenterKm": 0.25,
-          "priceForTwoILS": 1467,
+          "priceForTwoILS": 2053,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/hotelgoriziaalavaligia.html?checkin=2027-06-06&checkout=2027-06-08&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/hotelgoriziaalavaligia.html?checkin=2027-06-06&checkout=2027-06-08&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-05-30",
+          "roomDescription": "חדר לשני מבוגרים",
+          "priceCheckedAt": "2026-12-01"
         },
         {
           "name": "Hotel Saturnia & International",
           "rating": 9.3,
           "reviewCount": 2145,
           "distanceFromCenterKm": 0.35,
-          "priceForTwoILS": 2106,
+          "priceForTwoILS": 2315,
           "breakfastIncluded": true,
           "freeCancellation": true,
-          "bookingUrl": "https://www.booking.com/hotel/it/hotelsaturniainternational.html?checkin=2027-06-06&checkout=2027-06-08&group_adults=2&no_rooms=1&group_children=0"
+          "bookingUrl": "https://www.booking.com/hotel/it/hotelsaturniainternational.html?checkin=2027-06-06&checkout=2027-06-08&group_adults=2&no_rooms=1&group_children=0",
+          "cancelBefore": "2027-05-16",
+          "roomDescription": "חדר לשני מבוגרים",
+          "priceCheckedAt": "2026-12-01"
         }
       ]
     }
-  ]
+  ],
+  "priceHistory": [
+    {
+      "checkedAt": "2026-10-07",
+      "pricesForTwoILS": {
+        "JR Hotels Bocconi Milano": 1807,
+        "Hotel Vittoria": 2335,
+        "IH Hotels Milano Centrale": 2419,
+        "Hotel Engadina": 888,
+        "Hotel Tre Re": 1563,
+        "Albergo del Duca": 1721,
+        "Hampton by Hilton Venice Isola Nuova": 1325,
+        "Hotel Gorizia a La Valigia": 1467,
+        "Hotel Saturnia & International": 2106
+      }
+    }
+  ],
+  "ratingsCheckedAt": "2026-10-07"
 }

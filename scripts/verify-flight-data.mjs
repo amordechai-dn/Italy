@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const data = JSON.parse(await readFile(join(root, 'data', 'flights.json'), 'utf8'));
-const html = await readFile(join(root, 'archive', 'index.html'), 'utf8');
+const html = await readFile(join(root, '_archive', 'index.html'), 'utf8');
 const dashboardHtml = await readFile(join(root, 'index.html'), 'utf8');
 const errors = [];
 const key = (flight) => `${flight.departure}/${flight.return}`;

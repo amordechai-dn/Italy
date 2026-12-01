@@ -14,7 +14,7 @@ function addCell(row, className, content) {
   return cell;
 }
 
-function addCheckCell(row, accessibleText) {
+function addCheckCell(row, accessibleText, visibleText) {
   const cell = document.createElement('td');
   cell.className = 'hotel-condition';
   const check = document.createElement('span');
@@ -25,6 +25,7 @@ function addCheckCell(row, accessibleText) {
   label.className = 'sr-only';
   label.textContent = accessibleText;
   cell.append(check, label);
+  if (visibleText) { const detail = document.createElement('small'); detail.className = 'hotel-reviews'; detail.textContent = visibleText; cell.append(detail); }
   row.append(cell);
 }
 
@@ -59,6 +60,12 @@ async function loadHotels() {
         link.textContent = hotel.name;
         link.setAttribute('aria-label', `${hotel.name} ב־${destination.name}, נפתח ב־Booking בחלונית חדשה`);
         hotelCell.append(destinationLabel, link);
+        if (hotel.roomDescription) {
+          const room = document.createElement('small');
+          room.className = 'hotel-reviews';
+          room.textContent = hotel.roomDescription;
+          hotelCell.append(room);
+        }
         row.append(hotelCell);
 
         const dateRange = document.createElement('bdi');
@@ -82,8 +89,8 @@ async function loadHotels() {
         const distanceCell = addCell(row, 'hotel-distance', distance);
         distanceCell.append(' ק״מ');
 
-        addCheckCell(row, 'ארוחת בוקר הייתה כלולה בבדיקה הקודמת; יש לבדוק מחדש');
-        addCheckCell(row, 'ביטול חינם הוצג בבדיקה הקודמת; יש לבדוק מחדש');
+        addCheckCell(row, 'ארוחת בוקר כלולה במחיר שנבדק; יש לבדוק מחדש');
+        addCheckCell(row, `ביטול חינם לפני ${hotelDate(hotel.cancelBefore)}; יש לבדוק את השעה והתנאים`, `לפני ${hotelDate(hotel.cancelBefore)}`);
 
         const nightlyPrice = document.createElement('bdi');
         nightlyPrice.dir = 'rtl';

@@ -4,6 +4,16 @@ async function loadTripFlight() {
     const response = await fetch('../data/flights.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
+    const comparisonBody = document.getElementById('comparison-body');
+    if (comparisonBody && data.tripComparisons) {
+      data.tripComparisons.options.forEach(option => {
+        const row = document.createElement('tr');
+        const total = option.amount == null ? null : option.amount * option.exchangeRate;
+        const values = [option.airline, option.returnCity, option.outboundTime, option.returnTime || option.availability, total == null ? 'לא אומת' : `כ־${Math.round(total).toLocaleString('he-IL')} ₪`, total == null ? 'לא אומת' : `כ־${Math.round(total / 2).toLocaleString('he-IL')} ₪`];
+        values.forEach(value => { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); });
+        comparisonBody.append(row);
+      });
+    }
     const preferred = data.recommendations.find(item => item.isBestChoice);
     if (!preferred) throw new Error('Preferred dates missing');
     const check = data.priceChecks.filter(item => item.departure === preferred.departure && item.return === preferred.return && item.checkedAt && item.status === 'verified').sort((a, b) => b.checkedAt.localeCompare(a.checkedAt))[0];

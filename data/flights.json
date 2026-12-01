@@ -62,5 +62,51 @@
     { "departure": "2027-05-18", "return": "2027-05-25", "title": "החלופה הרגועה", "weather": "נעים וירוק", "reason": "נוף ירוק, מזג אוויר נוח להליכות ופחות עומס; עם סיכוי מעט גבוה יותר לגשם." },
     { "departure": "2027-06-01", "return": "2027-06-08", "title": "הבחירה הטובה ביותר", "weather": "חמים ונוח", "reason": "תחילת הקיץ, ימים ארוכים ומזג אוויר חמים ונעים בלי עומס החום של שיא העונה.", "isBestChoice": true },
     { "departure": "2027-06-22", "return": "2027-06-29", "title": "החלופה החמה", "weather": "חמים ויציב", "reason": "מזג אוויר יציב וחמים יותר וימים ארוכים, אך גם יותר תיירים ככל שמתקרבים ליולי." }
-  ]
+  ],
+  "tripComparisons": {
+    "checkedAt": "2026-12-01",
+    "selected": null,
+    "options": [
+      {
+        "airline": "אל על",
+        "returnCity": "ונציה",
+        "outboundTime": "07:25–10:40",
+        "returnTime": "22:05–02:25 (+1)",
+        "amount": 1294.76,
+        "currency": "USD",
+        "exchangeRate": 3.315,
+        "baggage": "Classic"
+      },
+      {
+        "airline": "אל על",
+        "returnCity": "מילאנו",
+        "outboundTime": "07:25–10:40",
+        "returnTime": "22:55–03:40 (+1)",
+        "amount": 1474.76,
+        "currency": "USD",
+        "exchangeRate": 3.315,
+        "baggage": "Classic"
+      },
+      {
+        "airline": "Wizz",
+        "returnCity": "ונציה",
+        "outboundTime": "10:50–14:05",
+        "returnTime": null,
+        "amount": null,
+        "currency": "EUR",
+        "exchangeRate": 3.6156,
+        "availability": "האתר לא הציג טיסה והחזיר שגיאת תאריך"
+      },
+      {
+        "airline": "Wizz",
+        "returnCity": "מילאנו",
+        "outboundTime": "10:50–14:05",
+        "returnTime": "13:05–18:00",
+        "amount": 691.16,
+        "currency": "EUR",
+        "exchangeRate": 3.6156,
+        "baggage": "WIZZ Go"
+      }
+    ]
+  }
 }

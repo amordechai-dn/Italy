@@ -11,7 +11,7 @@ async function collectHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "_archive") continue;
     const fullPath = join(directory, entry.name);
     if (entry.isDirectory()) files.push(...await collectHtmlFiles(fullPath));
     else if (entry.name.endsWith(".html")) files.push(relative(root, fullPath));
