@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=34">
-  <link rel="stylesheet" href="dashboard.css?v=15">
+  <link rel="stylesheet" href="dashboard.css?v=16">
   <script src="site.js?v=13" defer></script>
 </head>
 <body data-page="dashboard">
@@ -34,6 +34,17 @@
     <ol id="trip-stays" class="trip-stays"></ol>
 
   </section>
+  <section class="trip-section trip-budget" aria-labelledby="budget-heading">
+    <div class="section-heading"><h2 id="budget-heading">טיסות ומלונות: אומדן לזוג</h2></div>
+    <p class="budget-intro">טיסות אל על הלוך למילאנו וחזור מוונציה, והמלון הזול ביותר שנבדק בכל יעד. זו אפשרות להשוואה; עדיין לא בחרנו טיסות או מלונות.</p>
+    <dl class="budget-details" id="budget-details" aria-live="polite">
+      <div><dt>המלונות הזולים</dt><dd id="budget-hotels">—</dd></div>
+      <div><dt>טיסות אל על עם מזוודה</dt><dd id="budget-flight">—</dd></div>
+      <div class="budget-total"><dt>סך הכול לזוג</dt><dd id="budget-total">—</dd></div>
+      <div id="budget-change-row" hidden><dt id="budget-previous-label">השינוי מהבדיקה הקודמת</dt><dd id="budget-change">—</dd></div>
+    </dl>
+    <p class="budget-note" id="budget-note">טוען את נתוני ההשוואה…</p>
+  </section>
   <section class="trip-section overview" aria-labelledby="planning-heading">
     <div class="section-heading"><h2 id="planning-heading">מה סגרנו ומה עוד בוחרים</h2></div>
     <div class="overview-list">
@@ -43,6 +54,7 @@
     </div>
   </section>
 </main>
-<script src="dashboard.js?v=4" defer></script>
+<script src="trip-cost.js?v=1" defer></script>
+<script src="dashboard.js?v=5" defer></script>
 </body>
 </html>

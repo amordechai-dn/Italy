@@ -25,7 +25,24 @@ async function loadDashboardData() {
       item.append(title, details);
       list.append(item);
     });
-
+    const cost = calculateTripCost(flights, hotels);
+    if (cost) {
+      const money = value => `${new Intl.NumberFormat('he-IL').format(value)} ₪`;
+      const checkedDate = value => value.split('-').reverse().join('/');
+      setText('budget-hotels', money(cost.current.hotelTotal));
+      setText('budget-flight', money(cost.current.flightTotal));
+      setText('budget-total', money(cost.current.total));
+      if (cost.previous) {
+        document.getElementById('budget-change-row').hidden = false;
+        setText('budget-previous-label', `בהשוואה ל־${checkedDate(cost.previous.checkedAt)} (${money(cost.previous.total)})`);
+        const change = cost.difference;
+        setText('budget-change', change === 0 ? 'ללא שינוי' : `${change > 0 ? 'עלייה' : 'ירידה'} של ${money(Math.abs(change))}`);
+      }
+      const twinRoom = cost.current.cheapest.some(hotel => hotel.roomDescription?.includes('שתי מיטות יחיד'));
+      setText('budget-note', `מחירי המלונות נבדקו ב־${checkedDate(cost.current.hotelCheckedAt)} והטיסות ב־${checkedDate(cost.current.flightCheckedAt)}. המחירים אינם חיים ויכולים להשתנות. המחיר כולל ארוחת בוקר וביטול חינם במלונות ומזוודה בטיסה; אינו כולל רכבות, אוכל ואטרקציות. ${twinRoom ? 'החדר הזול בקומו כולל שתי מיטות יחיד. ' : ''}ההשוואה בשקלים מושפעת גם משער הדולר; סוג החדר בבדיקה הקודמת לא אומת.`);
+    } else {
+      setText('budget-note', 'אין מספיק נתוני מחיר מאומתים כדי לחשב אומדן.');
+    }
   } catch (error) {
     console.error('Unable to load trip data', error);
     document.getElementById('trip-stays').textContent = 'לא ניתן לטעון את פרטי המסלול. כדאי לרענן את העמוד.';
