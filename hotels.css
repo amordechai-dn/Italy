@@ -37,3 +37,8 @@
 @media (max-width:420px) {
   .hotel-count { font-size:var(--type-xs); }
 }
+.hotels-heading p { max-width:76ch; line-height:1.7; }
+.hotel-rating { color:var(--blue); }
+.hotel-check { color:var(--good); background:var(--green-soft); }
+.hotel-link { text-underline-offset:4px; }
+.hotels-note { line-height:1.8; }

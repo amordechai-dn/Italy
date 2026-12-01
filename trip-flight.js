@@ -10,13 +10,13 @@ async function loadTripFlight() {
     if (!check) throw new Error('No verified fare');
     const date = value => { const [year, month, day] = value.split('-').map(Number); return `${day}/${month}`; };
     const setText = (id, value) => { document.getElementById(id).textContent = value; };
-    const money = amount => `${new Intl.NumberFormat('he-IL').format(amount)} ₪`;
+    const money = amount => `₪${new Intl.NumberFormat('he-IL').format(amount)}`;
     setText('trip-dates', `${date(preferred.departure)}–${date(preferred.return)}/2027`);
     setText('passengers', `${check.passengers} מבוגרים`);
     setText('outbound-flight', `${check.outbound.flight} · ${check.outbound.time}`);
     setText('return-flight', `${check.returnFlight.flight} · ${check.returnFlight.time.replace('+1', '')}`);
-    setText('price-person', `כ־${money(check.pricePerAdultILS)}`);
-    setText('price-couple', `כ־${money(check.priceForTwoILS)}`);
+    setText('price-person', money(check.pricePerAdultILS));
+    setText('price-couple', money(check.priceForTwoILS));
     const checked = check.checkedAt.split('-').reverse().join('/');
     note.textContent = `המחיר נבדק ב־${checked} באל על: ${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(check.priceForTwoUSD)} לזוג. הסכום בשקלים הוא אומדן לפי שער ${check.usdToIlsRate} ₪ לדולר במועד הבדיקה. המחיר והזמינות עשויים להשתנות; יש לבדוק שוב לפני הזמנה.`;
   } catch (error) {

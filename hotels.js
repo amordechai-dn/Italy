@@ -115,7 +115,10 @@ async function loadHotels() {
     if (dateRangeHeading && data.destinations.length) {
       const firstArrival = data.destinations.reduce((earliest, destination) => destination.arrival < earliest ? destination.arrival : earliest, data.destinations[0].arrival);
       const lastDeparture = data.destinations.reduce((latest, destination) => destination.departure > latest ? destination.departure : latest, data.destinations[0].departure);
-      dateRangeHeading.textContent = `אפשרויות לינה · ${hotelDate(firstArrival)}–${hotelDate(lastDeparture)}`;
+      const dateRange = document.createElement('bdi');
+      dateRange.dir = 'ltr';
+      dateRange.textContent = `${hotelDate(firstArrival)}–${hotelDate(lastDeparture)}`;
+      dateRangeHeading.replaceChildren(document.createTextNode('אפשרויות לינה · '), dateRange);
     }
     const count = document.getElementById('hotel-count');
     if (count) count.textContent = `${index} אפשרויות`;

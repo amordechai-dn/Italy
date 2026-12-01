@@ -159,3 +159,16 @@ tbody tr:hover { background:color-mix(in srgb,var(--blue-soft) 72%,transparent);
 .price-note,.history-list { color:var(--muted); line-height:1.8; }
 .history-list { padding-inline-start:24px; }
 @media (max-width:620px) { .flight-details { grid-template-columns:1fr; } }
+
+/* Shared itinerary and archive presentation. */
+.trip-section .section-heading,.archive-history .section-heading { padding-inline:0; }
+.flight-details { border-top:2px solid var(--blue); }
+.flight-details div { padding:22px 12px; }
+.flight-details dt { color:var(--muted); font-weight:var(--weight-semibold); }
+.flight-details dd { color:var(--blue); }
+.price-note { max-width:76ch; margin-block:24px; padding-inline-start:16px; border-inline-start:3px solid var(--accent); }
+.trip-section a { text-underline-offset:4px; }
+.all-flights-disclosure > summary { box-shadow:var(--shadow); }
+.select-trigger { background:var(--panel); box-shadow:none; }
+.select-menu { box-shadow:0 14px 36px rgba(24,55,39,.16); }
+@media (max-width:620px) { .flight-details div { padding-inline:4px; } }
