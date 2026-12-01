@@ -172,3 +172,58 @@ tbody tr:hover { background:color-mix(in srgb,var(--blue-soft) 72%,transparent);
 .select-trigger { background:var(--panel); box-shadow:none; }
 .select-menu { box-shadow:0 14px 36px rgba(24,55,39,.16); }
 @media (max-width:620px) { .flight-details div { padding-inline:4px; } }
+
+/* Flight information and archive follow the same open, readable page layout. */
+.trip-section,.archive-history,.date-recommendations,.all-flights-disclosure {
+  margin-block-start: 40px;
+}
+.flight-details {
+  display:block;
+  margin:20px 0;
+  border-top:3px solid var(--blue);
+}
+.flight-details div {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px 24px;
+  padding:16px 0;
+}
+.flight-details dt,.flight-details dd {
+  font-size:1.125rem;
+  line-height:1.55;
+}
+.flight-details dt { color:var(--text); font-weight:var(--weight-medium); }
+.flight-details dd { margin:0; text-align:end; color:var(--text); }
+.flight-details small { margin-top:2px; font-size:1rem; }
+.price-note {
+  margin-block:24px;
+  padding-inline-start:16px;
+  border-inline-start:4px solid var(--accent);
+  font-size:1rem;
+  line-height:1.7;
+}
+.history-list,.recommendation-note,.choice-copy p,.choice-facts dd,.choice-facts dt {
+  font-size:1rem;
+  line-height:1.6;
+}
+.all-flights-disclosure > summary {
+  border-radius:0;
+  border:0;
+  border-block:2px solid var(--line);
+  background:transparent;
+  box-shadow:none;
+  padding-inline:0;
+}
+.all-flights-disclosure > summary:hover { box-shadow:none; transform:none; }
+.all-flights-disclosure[open] > summary { border-block:2px solid var(--line); }
+.all-flights-disclosure > summary small,.control label,.select-trigger,.select-option,
+.result-count,.active-summary,.clear-filters,.disclosure-status { font-size:1rem; }
+.select-trigger,.select-option { min-height:48px; }
+@media (max-width:620px) {
+  .flight-details div { align-items:flex-start; flex-direction:column; gap:4px; }
+  .flight-details dd { text-align:start; }
+  .all-flights-disclosure > summary { gap:12px; }
+  .all-flights-toggle { white-space:normal; text-align:center; }
+  .choice-copy p,.choice-facts dd,.choice-facts dt,.disclosure-status { font-size:1rem; }
+}

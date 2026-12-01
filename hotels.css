@@ -42,3 +42,22 @@
 .hotel-check { color:var(--good); background:var(--green-soft); }
 .hotel-link { text-underline-offset:4px; }
 .hotels-note { line-height:1.8; }
+
+/* Table text stays legible and the colored header marks the section. */
+.hotels-heading p,.hotel-count,.hotel-destination,.hotel-reviews,.hotels-note {
+  font-size:1rem;
+  line-height:1.6;
+}
+.hotels-table-shell { border:0; border-top:3px solid var(--blue); border-radius:0; box-shadow:none; }
+.hotels-table th,.hotels-table td { font-size:1rem; line-height:1.55; }
+.hotels-table th { color:var(--text); }
+.hotel-name-cell { min-width:250px; }
+.hotel-link { font-size:1.05rem; }
+.hotel-rating,.hotel-price { font-size:1.125rem; }
+.hotels-note::before { content:none; }
+@media (max-width:760px) {
+  .hotels-heading { flex-wrap:wrap; }
+  .hotels-table-shell { border-top:3px solid var(--blue); border-radius:0; }
+  .hotels-table th,.hotels-table td { font-size:1rem; }
+  .hotel-count { font-size:1rem; }
+}

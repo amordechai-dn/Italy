@@ -1,23 +1,38 @@
-.trip-section { width:min(100%,var(--content-max-width)); margin:38px auto 0; }
-.trip-section > p { color:var(--muted); }
-.trip-section a { color:var(--blue); font-weight:var(--weight-semibold); }
-.trip-stays { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; padding:0; margin:20px 0 0; border-block:1px solid var(--line); }
-.trip-stays li { display:flex; flex-direction:column; gap:5px; padding:18px 12px; }
-.trip-stays li + li { border-inline-start:1px solid var(--line); }
-.trip-stays bdi { color:var(--muted); align-self:start; }
-.trip-next { padding-inline-start:24px; line-height:2; }
-@media (max-width:620px) { .trip-stays { grid-template-columns:1fr; } .trip-stays li + li { border-inline-start:0; border-top:1px solid var(--line); } }
-
-/* A simple itinerary, with the reading flow on the page. */
-.trip-section { margin-block-start:48px; }
-.trip-section > p { max-width:72ch; line-height:1.8; }
-.trip-section .section-heading { padding-inline:0; }
-.trip-stays { border-top:2px solid var(--blue); }
-.trip-stays li { padding:22px 16px; }
-.trip-stays li strong { color:var(--blue); font-size:var(--type-lg); }
-.trip-next li::marker { color:var(--accent); }
-.trip-section a { text-underline-offset:4px; }
-@media (max-width:620px) {
-  .trip-section { margin-block-start:32px; }
-  .trip-stays li { padding:16px 4px; }
+/* The overview shares the same reading width as the rest of the site. */
+body[data-page="dashboard"] .hero { padding-bottom:12px; min-height:0; }
+body[data-page="dashboard"] .page-summary { display:flex; flex-wrap:wrap; gap:12px 32px; padding:0 0 26px 16px; border-bottom:1px solid var(--line); border-inline-start:5px solid var(--accent); }
+body[data-page="dashboard"] .page-fact { display:flex; gap:8px; padding:0; align-items:baseline; text-align:start; }
+body[data-page="dashboard"] .page-fact + .page-fact { border:0; }
+body[data-page="dashboard"] .page-fact span { font-size:var(--type-sm); }
+body[data-page="dashboard"] .page-fact strong { font-size:var(--type-md); }
+.trip-section { width:min(100%,var(--content-max-width)); margin:34px auto 0; }
+.trip-section .section-heading { margin:0 0 18px; padding:0; }
+.trip-section .section-heading h2 { font-size:var(--type-xl); }
+.trip-stays { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; margin:0; }
+.trip-stays li { display:flex; flex-direction:column; gap:6px; padding-top:14px; border-top:4px solid #47926a; }
+.trip-stays li:nth-child(2) { border-color:#a8c7a4; }
+.trip-stays li:nth-child(3) { border-color:#ba5b4e; }
+.trip-stays li strong { font-size:1.375rem; }
+.trip-stays li span { color:var(--muted); }
+.trip-stays li bdi { color:var(--text); font-weight:var(--weight-semibold); }
+.trip-note { margin:14px 0 0; color:var(--muted); font-size:1rem; line-height:1.65; }
+.dashboard-columns { display:grid; grid-template-columns:1.1fr 1fr; gap:42px; width:min(100%,var(--content-max-width)); margin:34px auto 0; padding-top:34px; border-top:1px solid var(--line); }
+.dashboard-columns .trip-section { width:100%; margin:0; min-width:0; }
+.dashboard-flight-details { margin:0; }
+.dashboard-flight-details > div { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+.dashboard-flight-details dd { margin:0; white-space:nowrap; font-weight:var(--weight-bold); }
+.dashboard-flight-details dt { min-width:0; }
+.trip-next { margin:0; padding-inline-start:22px; }
+.trip-next li { margin-bottom:12px; }
+.trip-next li::marker,.trip-next strong { color:var(--accent); }
+.dashboard-link { display:inline-block; margin-top:18px; color:var(--blue); font-weight:var(--weight-bold); text-underline-offset:4px; }
+@media (max-width:700px) {
+  body[data-page="dashboard"] .page-summary { gap:8px 22px; padding:0 0 22px 12px; }
+  body[data-page="dashboard"] .page-fact { flex-wrap:wrap; }
+  .dashboard-columns { grid-template-columns:1fr; gap:30px; margin-top:30px; padding-top:30px; }
+}
+@media (max-width:600px) {
+  .trip-stays { grid-template-columns:1fr; gap:16px; }
+  .trip-stays li { padding-top:10px; }
+  .dashboard-flight-details > div { flex-wrap:wrap; }
 }

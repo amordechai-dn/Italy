@@ -508,3 +508,50 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto!important; transition: none!important; }
 }
+
+/* Shared reading layout: white canvas, green navigation and clear type. */
+:root {
+  --content-max-width: 1040px;
+  --text-max-width: 760px;
+  --page-wash: none;
+  --header-bg: #1c5942;
+  --type-xs: 1rem;
+  --type-sm: 1rem;
+  --type-md: 1.125rem;
+  --type-lg: 1.25rem;
+  --type-xl: 1.5625rem;
+  --type-display: clamp(2rem, 4vw, 3rem);
+}
+body { background:#fff; }
+.site-header { gap:28px; min-height:76px; padding-block:12px; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.site-header::after { display:none; }
+.site-header::before { background:var(--header-bg); border:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.site-brand { color:#fff; }
+.site-brand-copy strong { color:#fff; font-size:1.125rem; }
+.site-brand-copy small { color:#e4f1e8; font-size:.875rem; }
+.page-tabs { gap:4px; }
+.page-tab { color:#e4f1e8; min-width:auto; padding-inline:16px; font-size:1.0625rem; }
+.page-tab:hover { color:#fff; background:rgba(255,255,255,.09); }
+.page-tab[aria-current="page"] { color:#fff; }
+.page-tab::after { background:#f1a899; height:3px; }
+.tab-status { color:#e4f1e8; }
+.hero { align-items:flex-start; justify-content:flex-start; text-align:start; min-height:0; padding:42px 0 24px; }
+.hero::before,.hero::after { display:none; }
+.hero h1 { color:#153f2e; line-height:1.2; letter-spacing:-.02em; }
+.hero .eyebrow { font-size:1.0625rem; }
+.hero > p:not(.eyebrow) { margin:10px 0 0; font-size:1.1875rem; }
+.page-fact span { font-size:1rem; }
+.page-fact strong { font-size:1.125rem; }
+.section-heading h2,.section-title { font-size:1.5625rem; }
+.table-shell { box-shadow:none; }
+@media (max-width:760px) {
+  .site-header { padding:12px 2px 0; gap:0; }
+  .site-brand { padding:0 3px 10px; }
+  .site-brand-copy strong { font-size:1.0625rem; }
+  .page-tabs { border-color:rgba(255,255,255,.25); }
+  .page-tab { min-width:86px; padding:12px 8px; font-size:1rem; }
+  .hero { min-height:0; padding:30px 2px 20px; }
+  .hero h1 { font-size:clamp(2rem, 7vw, 2.5rem); }
+  .hero > p:not(.eyebrow) { font-size:1.125rem; }
+  .section-heading h2,.section-title { font-size:1.375rem; }
+}

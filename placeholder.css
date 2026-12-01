@@ -46,3 +46,10 @@
 }
 .coming-soon-mark { color:var(--accent); }
 .back-home { text-underline-offset:4px; }
+
+/* Keep planned information on the page rather than in a separate box. */
+.coming-soon { display:block; min-height:0; text-align:start; padding:24px 0 36px; }
+.coming-soon-copy { max-width:720px; }
+.coming-soon-label,.coming-soon p,.back-home { font-size:1.125rem; line-height:1.65; }
+.coming-soon h2 { font-size:clamp(1.5rem,3vw,2rem); }
+.coming-soon-mark { display:none; }
