@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <script src="theme.js?v=2"></script>
-  <link rel="stylesheet" href="site.css?v=30">
-  <link rel="stylesheet" href="dashboard.css?v=11">
-  <script src="site.js?v=10" defer></script>
+  <link rel="stylesheet" href="site.css?v=31">
+  <link rel="stylesheet" href="dashboard.css?v=12">
+  <script src="site.js?v=11" defer></script>
 </head>
 <body data-page="dashboard">
 <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
@@ -23,44 +23,26 @@
 
   <header class="hero" id="main-content" tabindex="-1">
     <p class="eyebrow">תכנון הטיול · צפון איטליה <bdi dir="ltr">2027</bdi></p>
-    <h1>מרכז הטיול</h1>
-    <p>כל ההחלטות וההשוואות במקום אחד — טיסות, מלונות ואטרקציות לאורך המסלול.</p>
+    <h1>הטיול שלנו לאיטליה</h1>
+    <p>התכנון המועדף שלנו, עם כל מה שצריך כדי לסגור את הטיול.</p>
   </header>
-
   <section class="page-summary" aria-label="פרטי הטיול">
+    <div class="page-fact"><span>תאריכים מועדפים</span><strong><bdi dir="ltr" id="dashboard-preferred-dates">—</bdi></strong></div>
     <div class="page-fact"><span>נוסעים</span><strong><bdi dir="ltr" id="dashboard-passenger-count">—</bdi> מבוגרים</strong></div>
     <div class="page-fact"><span>משך</span><strong><bdi dir="ltr" id="dashboard-night-count">—</bdi> לילות</strong></div>
-    <div class="page-fact"><span>מסלול טיסות</span><strong id="dashboard-route" dir="ltr">—</strong></div>
-    <div class="page-fact"><span>העדפה נוכחית</span><strong><bdi dir="ltr" id="dashboard-preferred-dates">—</bdi></strong></div>
+    <div class="page-fact"><span>טיסות</span><strong id="dashboard-route" dir="ltr">—</strong></div>
   </section>
-
-  <div class="section-heading"><h2>תכנון הטיול</h2></div>
-  <section class="dashboard-grid" aria-label="תחומי התכנון באתר">
-    <a class="dashboard-card" href="flights/">
-      <div class="card-top"><span class="card-kicker">השוואה מלאה</span><span class="card-status">פעיל</span></div>
-      <h2>טיסות</h2>
-      <p>כל אפשרויות הטיסה הישירה שמצאנו, עם מחירים, שעות, תאריכים וסינון.</p>
-      <div class="card-meta"><span><bdi dir="ltr" id="dashboard-flight-count">—</bdi> אפשרויות</span><span>המחיר הזול בבדיקות שאומתו מחדש: <bdi dir="ltr" id="dashboard-current-low">—</bdi></span></div>
-      <span class="card-action">לכל הטיסות ←</span>
-    </a>
-
-    <a class="dashboard-card" href="hotels/">
-      <div class="card-top"><span class="card-kicker">לינה</span><span class="card-status">פעיל</span></div>
-      <h2>מלונות</h2>
-      <p>תשע אפשרויות לינה עם דירוג גבוה, ארוחת בוקר וביטול חינם לאורך המסלול.</p>
-      <div class="card-meta"><span>מילאנו</span><span>אגם קומו</span><span>ונציה</span></div>
-      <span class="card-action">לשלוש האפשרויות בכל יעד ←</span>
-    </a>
-
-    <a class="dashboard-card is-future" href="attractions/">
-      <div class="card-top"><span class="card-kicker">חוויות</span><span class="card-status">בקרוב</span></div>
-      <h2>אטרקציות</h2>
-      <p>כאן ירוכזו בהמשך המקומות, הסיורים והחוויות לאורך מסלול הטיול.</p>
-      <div class="card-meta"><span>מילאנו</span><span>אגם קומו</span><span>ונציה</span></div>
-      <span class="card-action">לעמוד האטרקציות ←</span>
-    </a>
+  <section class="trip-section" aria-labelledby="route-heading">
+    <div class="section-heading"><h2 id="route-heading">המסלול המוצע</h2></div>
+    <p>חלוקת הלילות עדיין פתוחה להחלטה. ורונה היא אפשרות לעצירה בדרך, ללא לינה, ועדיין לא סגרנו אותה.</p>
+    <ol id="trip-stays" class="trip-stays"></ol>
+  </section>
+  <section class="trip-section" aria-labelledby="next-heading">
+    <div class="section-heading"><h2 id="next-heading">מה צריך לסגור</h2></div>
+    <ul class="trip-next"><li>לאשר את חלוקת הלילות ואת האפשרות לעצור בוורונה.</li><li>לבדוק מחדש מחירים וזמינות לפני הזמנת טיסות ומלונות.</li><li>לבנות תוכנית יומית ותקציב לאחר אישור המסלול.</li></ul>
+    <p><a href="flights/">פרטי הטיסות והמחיר האחרון</a> · <a href="hotels/">אפשרויות המלונות שנשמרו</a> · <a href="archive/">בדיקות קודמות בארכיון</a></p>
   </section>
 </main>
-<script src="dashboard.js?v=1" defer></script>
+<script src="dashboard.js?v=2" defer></script>
 </body>
 </html>

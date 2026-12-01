@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const data = JSON.parse(await readFile(join(root, 'data', 'flights.json'), 'utf8'));
-const html = await readFile(join(root, 'flights', 'index.html'), 'utf8');
+const html = await readFile(join(root, 'archive', 'index.html'), 'utf8');
 const dashboardHtml = await readFile(join(root, 'index.html'), 'utf8');
 const errors = [];
 const key = (flight) => `${flight.departure}/${flight.return}`;
@@ -60,7 +60,7 @@ if (/<tbody[^>]*>\s*<tr/.test(html)) errors.push('נשארו נתוני טיסה
 if (!html.includes('id="recommendation-list"')) errors.push('אזור ההמלצות אינו מחובר למקור הנתונים');
 if (!html.includes('id="flight-passenger-count"') || !html.includes('id="flight-night-count"')) errors.push('פרטי הנסיעה בעמוד הטיסות אינם מחוברים למקור הנתונים');
 if (!dashboardHtml.includes('dashboard.js?v=')) errors.push('עמוד המרכז אינו נטען ממקור הנתונים');
-if (!dashboardHtml.includes('id="dashboard-flight-count"') || !dashboardHtml.includes('id="dashboard-current-low"')) errors.push('נתוני סיכום הטיסות בעמוד המרכז אינם דינמיים');
+if (!dashboardHtml.includes('id="dashboard-preferred-dates"') || !dashboardHtml.includes('id="trip-stays"')) errors.push('פרטי התכנון במרכז אינם דינמיים');
 
 if (errors.length) {
   console.error(errors.map((error) => `✗ ${error}`).join('\n'));

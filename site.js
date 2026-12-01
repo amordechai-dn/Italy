@@ -3,6 +3,7 @@ const SITE_PAGES = [
   { id: "flights", href: "flights/", file: "flights/index.html", label: "טיסות" },
   { id: "hotels", href: "hotels/", file: "hotels/index.html", label: "מלונות" },
   { id: "attractions", href: "attractions/", file: "attractions/index.html", label: "אטרקציות", status: "בקרוב" },
+  { id: "archive", href: "archive/", file: "archive/index.html", label: "ארכיון" },
 ];
 
 const siteRoot = document.documentElement.dataset.siteRoot || ".";

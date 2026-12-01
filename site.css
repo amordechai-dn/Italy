@@ -500,7 +500,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .site-brand { padding: 0 3px 9px; }
   .brand-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 11px; }
   .page-tabs { width: 100%; border-top: 1px solid var(--line); }
-  .page-tab { flex: 1; min-width: 0; padding: 10px 8px 11px; }
+  .page-tab { flex: 1 0 auto; min-width: 72px; padding: 10px 8px 11px; }
   .tab-status { display:none; }
   .theme-toggle { position:absolute; top:9px; inset-inline-end:2px; width:38px; min-height:38px; margin:0; padding:0; }
   .theme-toggle-label { display:none; }

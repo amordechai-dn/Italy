@@ -149,3 +149,13 @@ tbody tr:hover { background:color-mix(in srgb,var(--blue-soft) 72%,transparent);
   .active-summary { order:-1; }
   .result-count { font-size:var(--type-xs); }
 }
+.trip-section,.archive-history { width:min(100%,var(--content-max-width)); margin:40px auto 0; }
+.trip-section a { color:var(--blue); font-weight:var(--weight-semibold); }
+.flight-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:20px 0; border-top:1px solid var(--line); }
+.flight-details div { padding:18px 4px; border-bottom:1px solid var(--line); }
+.flight-details dt { color:var(--muted); font-size:var(--type-sm); }
+.flight-details dd { margin:5px 0 0; font-size:var(--type-lg); font-weight:var(--weight-bold); }
+.flight-details small { display:block; color:var(--muted); font-size:var(--type-sm); font-weight:var(--weight-regular); }
+.price-note,.history-list { color:var(--muted); line-height:1.8; }
+.history-list { padding-inline-start:24px; }
+@media (max-width:620px) { .flight-details { grid-template-columns:1fr; } }

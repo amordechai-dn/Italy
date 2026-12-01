@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-site-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="השוואת טיסות ישירות לצפון איטליה לזוג, כולל מחירים, שעות, סינון ודירוג התאריכים המומלצים.">
+  <link rel="canonical" href="https://amordechai-dn.github.io/Italy/archive/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/italy-mark.svg" type="image/svg+xml">
+  <title>ארכיון הטיסות — צפון איטליה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="../theme.js?v=2"></script>
+  <link rel="stylesheet" href="../site.css?v=31">
+  <link rel="stylesheet" href="../flights.css?v=10">
+  <script src="../site.js?v=11" defer></script>
+</head>
+<body data-page="archive">
+<a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
+<main>
+  <header class="site-header" data-site-header aria-label="ניווט באתר"></header>
+  <header class="hero" id="main-content" tabindex="-1">
+    <p class="eyebrow">ארכיון · צפון איטליה <bdi dir="ltr">2027</bdi></p>
+    <h1>ארכיון הטיסות</h1>
+    <p>השוואות ובדיקות קודמות שנשמרו מהתכנון. הנתונים היסטוריים ואינם מעידים על זמינות או מחיר כעת.</p>
+  </header>
+
+  <section class="page-summary" aria-label="פרטי השוואת הטיסות">
+    <div class="page-fact"><span>נוסעים</span><strong><bdi dir="ltr" id="flight-passenger-count">—</bdi> מבוגרים</strong></div>
+    <div class="page-fact"><span>משך</span><strong><bdi dir="ltr" id="flight-night-count">—</bdi> לילות</strong></div>
+    <div class="page-fact"><span>מסלול</span><strong id="flight-route" dir="ltr">—</strong></div>
+    <div class="page-fact"><span>סוג כרטיס</span><strong>ישיר · <bdi dir="ltr" lang="en" id="flight-fare-family">—</bdi> · <span id="flight-baggage">—</span></strong></div>
+  </section>
+
+  <section class="date-recommendations" id="recommended-dates" aria-labelledby="recommended-dates-title">
+    <div class="section-heading recommendation-heading">
+      <div>
+        <p class="section-kicker">השוואה קודמת</p>
+        <h2 id="recommended-dates-title">ההמלצות שנשמרו בעבר</h2>
+      </div>
+    </div>
+
+    <ol class="recommendation-list" id="recommendation-list" aria-live="polite"></ol>
+    <p class="recommendation-note" id="recommendation-note"></p>
+  </section>
+
+  <section class="archive-history" aria-labelledby="history-heading"><div class="section-heading"><h2 id="history-heading">היסטוריית בדיקות מחיר · 1/6–8/6</h2></div><p class="source">הסכומים בשקלים כפי שנשמרו בבדיקות הקודמות.</p><ol id="price-history" class="history-list"></ol></section>
+  <details class="all-flights-disclosure" id="all-flights">
+    <summary><span><strong>הצגת השוואת הטיסות הישנה</strong><small><bdi dir="ltr" id="all-flight-count">0</bdi> אפשרויות · סינון ומיון</small></span><span class="all-flights-toggle" aria-hidden="true">פתיחת הטבלה</span></summary>
+    <div class="all-flights-content">
+  <section class="filter-panel" aria-labelledby="filter-panel-title">
+    <div class="filter-panel-header">
+      <div>
+        <h2 id="filter-panel-title">סינון ומיון</h2>
+      </div>
+      <span class="result-count" aria-live="polite"></span>
+    </div>
+    <details class="filter-disclosure" open>
+      <summary><span>אפשרויות סינון ומיון</span><span class="disclosure-status">ללא סינון</span></summary>
+      <div class="filter-grid">
+        <div class="control"><label for="filter-month">חודש</label><div class="select-wrap"><select id="filter-month"><option value="">כל החודשים</option></select></div></div>
+        <div class="control"><label for="filter-days">ימי הנסיעה</label><div class="select-wrap"><select id="filter-days"><option value="">כל הימים</option><option value="ראשון עד ראשון">ראשון עד ראשון</option><option value="שני עד שני">שני עד שני</option><option value="שלישי עד שלישי">שלישי עד שלישי</option></select></div></div>
+        <div class="control"><label for="filter-availability">זמינות שנשמרה</label><div class="select-wrap"><select id="filter-availability"><option value="">הכול</option><option value="available">נמצאה טיסה בבדיקה</option><option value="unavailable">לא נמצאה טיסה בבדיקה</option></select></div></div>
+        <div class="control"><label for="filter-max-price">מחיר מרבי לזוג</label><div class="select-wrap"><select id="filter-max-price"><option value="">ללא הגבלה</option><option value="3500">עד 3,500 ₪</option><option value="4000">עד 4,000 ₪</option><option value="4500">עד 4,500 ₪</option><option value="5000">עד 5,000 ₪</option></select></div></div>
+        <div class="control"><label for="filter-outbound">שעת ההלוך</label><div class="select-wrap"><select id="filter-outbound"><option value="">כל השעות</option><option value="morning">בוקר — לפני 10:00</option><option value="afternoon">צהריים ואחר הצהריים</option></select></div></div>
+        <div class="control"><label for="filter-return">שעת החזור</label><div class="select-wrap"><select id="filter-return"><option value="">כל השעות</option><option value="morning">בוקר — לפני 12:00</option><option value="evening">ערב — אחרי 18:00</option></select></div></div>
+        <div class="control"><label for="sort-results">מיון התוצאות</label><div class="select-wrap"><select id="sort-results"><option value="date-asc">מהתאריך המוקדם למאוחר</option><option value="date-desc">מהתאריך המאוחר למוקדם</option><option value="price-asc">מהזול ליקר</option><option value="price-desc">מהיקר לזול</option><option value="outbound-asc">שעת הלוך מוקדמת תחילה</option><option value="return-desc">שעת חזור מאוחרת תחילה</option></select></div></div>
+      </div>
+      <div class="filter-actions">
+        <span class="active-summary" aria-live="polite">ללא מסננים פעילים</span>
+        <button type="button" class="clear-filters" disabled><span aria-hidden="true">↺</span> איפוס הכול</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="table-shell all-flights-table-shell" aria-label="טבלת השוואת טיסות">
+    <p class="sr-only" id="flights-scroll-hint">אפשר לגלול את הטבלה לצדדים כדי לראות את כל העמודות.</p>
+    <div class="table-scroll" tabindex="0" aria-describedby="flights-scroll-hint"><table id="all-flights-table">
+      <caption class="sr-only">השוואת טיסות אל על ישירות לצפון איטליה, כולל תאריכים, מחירים ושעות</caption>
+      <thead><tr>
+        <th scope="col" class="index-col" aria-label="מספר סידורי">מס׳</th>
+        <th scope="col">חודש</th>
+        <th scope="col">תאריכים</th>
+        <th scope="col">ימי השבוע</th>
+        <th scope="col">מחיר לזוג</th>
+        <th scope="col">מחיר לאדם</th>
+        <th scope="col">טיסת הלוך<br><span class="route" id="flight-route-outbound" dir="ltr">—</span></th>
+        <th scope="col">טיסת חזור<br><span class="route" id="flight-route-return" dir="ltr">—</span></th>
+      </tr></thead>
+      <tbody id="all-flights-body"></tbody>
+    </table></div>
+    <p class="empty-state" hidden>לא נמצאו תוצאות. אפשר לאפס את הסינון ולנסות שוב.</p>
+  </section>
+    </div>
+  </details>
+  <p class="source" id="flight-data-source">מחירי אל על <span id="flight-data-label">לשני מבוגרים, בכרטיס Classic עם מזוודה.</span> <span id="flight-data-as-of"></span> מחירים היסטוריים אינם הבטחת מחיר זמין כעת.</p>
+</main>
+<script src="../archive.js?v=2" defer></script>
+</body>
+</html>

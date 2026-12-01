@@ -82,8 +82,8 @@ async function loadHotels() {
         const distanceCell = addCell(row, 'hotel-distance', distance);
         distanceCell.append(' ק״מ');
 
-        addCheckCell(row, 'ארוחת בוקר כלולה בתעריף');
-        addCheckCell(row, 'ביטול חינם בתעריף המוצג');
+        addCheckCell(row, 'ארוחת בוקר הייתה כלולה בבדיקה הקודמת; יש לבדוק מחדש');
+        addCheckCell(row, 'ביטול חינם הוצג בבדיקה הקודמת; יש לבדוק מחדש');
 
         const nightlyPrice = document.createElement('bdi');
         nightlyPrice.dir = 'rtl';
@@ -110,7 +110,7 @@ async function loadHotels() {
     });
 
     const checkedAt = document.getElementById('hotels-checked-at');
-    if (checkedAt) checkedAt.textContent = hotelDate(data.checkedAt);
+    if (checkedAt) checkedAt.textContent = `${hotelDate(data.checkedAt)}/${data.checkedAt.slice(0, 4)}`;
     const dateRangeHeading = document.getElementById('hotel-date-range');
     if (dateRangeHeading && data.destinations.length) {
       const firstArrival = data.destinations.reduce((earliest, destination) => destination.arrival < earliest ? destination.arrival : earliest, data.destinations[0].arrival);
